@@ -11,3 +11,7 @@
 # `exec /usr/local/bin/docker-entrypoint.sh: no such file or directory` —
 # a message that points at the script rather than at the interpreter.
 *.sh text eol=lf
+
+# Windows setup files: keep the CRLF line endings that cmd.exe and Notepad expect.
+*.cmd -text
+READ?ME?FIRST*.txt -text

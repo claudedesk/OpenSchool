@@ -1,0 +1,37 @@
+OPENSCHOOL ON WINDOWS
+=====================
+
+You need: a 64-bit Intel or AMD Windows 10 or 11 computer, 15 GB of free disk
+space, an internet connection, and ideally 16 GB of memory.
+
+SET UP (once, about 30 to 60 minutes, mostly waiting)
+1. Right-click the downloaded ZIP file and choose Extract All.
+   Extract to a short folder such as C:\OpenSchool. Do not use OneDrive.
+2. Open the folder and double-click "Setup OpenSchool".
+   If Windows shows "Windows protected your PC", choose More info, then
+   Run anyway - only if you downloaded this from the person you trust.
+3. Choose an AI:
+   1 = free AI on this computer. It is slow: a short lesson can take
+       10 minutes or more.
+       It also makes mistakes, even in quiz answers, so check the facts.
+   2 = your own AI key. It is faster, but the AI company charges you.
+4. If Windows asks for permission to install Node.js or the Microsoft
+   Visual C++ runtime, choose Yes.
+5. Wait for "SETUP FINISHED".
+
+USE IT
+- Double-click "OpenSchool" on the desktop. Your browser opens by itself.
+- Keep the black window open while you use it. Close it to stop OpenSchool.
+- To add an AI key: Settings (gear icon) > Model Services.
+
+IF SOMETHING GOES WRONG
+- Run "Setup OpenSchool" again. It continues where it stopped and keeps
+  your lessons.
+
+YOUR DATA
+- Lessons and saved keys are in the "data" folder, and settings are in the
+  ".env.local" file. Back up both together, and do not share them.
+- With the free AI, lessons are written on this computer. With an AI key,
+  your topics and uploads are sent to that AI company.
+
+OpenSchool is based on OpenMAIC by THU-MAIC (MIT License, see LICENSE).
