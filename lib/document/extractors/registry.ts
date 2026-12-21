@@ -1,3 +1,4 @@
+import { docxDocumentExtractorProvider } from './docx';
 import { pdfDocumentExtractorProviders } from './pdf';
 import { pptxDocumentExtractorProvider } from './pptx';
 import { textDocumentExtractorProvider } from './text';
@@ -6,6 +7,7 @@ import type { DocumentExtractorProvider, DocumentExtractorProviderId } from '../
 const documentExtractorProviders = [
   textDocumentExtractorProvider,
   pptxDocumentExtractorProvider,
+  docxDocumentExtractorProvider,
   ...pdfDocumentExtractorProviders,
 ];
 

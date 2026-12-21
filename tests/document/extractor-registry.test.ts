@@ -28,6 +28,7 @@ describe('document extractor registry', () => {
     expect(providers.map((provider) => provider.id)).toEqual([
       'plain-text',
       'local-pptx',
+      'local-docx',
       'unpdf',
       'mineru',
       'mineru-cloud',
@@ -38,7 +39,7 @@ describe('document extractor registry', () => {
     expect(providers.every((provider) => provider.supportedMimeTypes)).toBe(true);
     expect(
       providers
-        .filter((provider) => provider.id !== 'plain-text' && provider.id !== 'local-pptx')
+        .filter((provider) => !['plain-text', 'local-pptx', 'local-docx'].includes(provider.id))
         .every((provider) => provider.supportedMimeTypes.includes('application/pdf')),
     ).toBe(true);
   });
@@ -50,7 +51,7 @@ describe('document extractor registry', () => {
       providers
         .filter((provider) => !provider.requiresServiceConfig)
         .map((provider) => provider.id),
-    ).toEqual(['plain-text', 'local-pptx', 'unpdf']);
+    ).toEqual(['plain-text', 'local-pptx', 'local-docx', 'unpdf']);
     for (const provider of providers) {
       expect(provider.requiresServiceConfig, `provider ${provider.id}`).toBe(
         getDocumentExtractorManifestEntry(provider.id)?.requiresServiceConfig,

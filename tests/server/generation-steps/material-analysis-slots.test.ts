@@ -49,7 +49,7 @@ vi.mock('@/lib/document', async (importOriginal) => ({
   extractMedia: mocks.extractMedia,
 }));
 
-const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+const XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const PPTX = DOCUMENT_MIME_TYPES.pptx;
 const IMAGE =
   'image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jLfkAAAAASUVORK5CYII=';
@@ -357,11 +357,11 @@ describe('material analysis from the slots', () => {
   it('uses no document service, even an operator-configured one, once the slot is off', async () => {
     mocks.isServerConfiguredProvider.mockReturnValue(true);
     await deploymentSlots({ slots: { document: null } });
-    const failure = await refusal(source('not really docx', DOCX, 'lesson.docx'));
+    const failure = await refusal(source('not really xlsx', XLSX, 'grades.xlsx'));
 
     expect(failure.reason).toBe('service-required');
     expect(failure.message).toBe(
-      'DOCX extraction needs a document service, and none is configured. Assign one to the document slot in the model settings or openmaic.yml.',
+      `${XLSX} extraction needs a document service, and none is configured. Assign one to the document slot in the model settings or openmaic.yml.`,
     );
     expect(mocks.parseWithMinerUCloud).not.toHaveBeenCalled();
   });

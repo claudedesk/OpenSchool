@@ -546,7 +546,8 @@ export function failedExtraction(error: unknown): OwnerMaterialExtraction {
     ...(error instanceof MaterialExtractionError &&
     (error.reasonCode === 'pages_failed' ||
       error.reasonCode === 'too_many_pages' ||
-      error.reasonCode === 'pptx_no_text')
+      error.reasonCode === 'pptx_no_text' ||
+      error.reasonCode === 'no_text_extracted')
       ? { reasonCode: error.reasonCode, reasonValues: error.reasonValues }
       : {}),
   };

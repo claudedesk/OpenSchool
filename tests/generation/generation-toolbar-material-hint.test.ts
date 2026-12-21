@@ -112,14 +112,14 @@ describe('the course-material dropzone hint', () => {
 
   it('lists PDF and local text formats with unpdf', () => {
     const markup = render('unpdf');
-    expect(markup).toContain('Supports PDF, TXT, MD, PPTX');
-    expect(markup).not.toContain('DOCX');
+    expect(markup).toContain('Supports PDF, TXT, MD, PPTX, DOCX');
+    expect(markup).not.toContain('XLSX');
     expect(markup).not.toContain('PNG');
   });
 
   it('localizes the hint', () => {
     i18nState.locale = 'zh-CN';
-    expect(render('unpdf')).toContain('支持 PDF、TXT、MD、PPTX');
+    expect(render('unpdf')).toContain('支持 PDF、TXT、MD、PPTX、DOCX');
   });
 
   it('lists every format a broader extractor accepts', () => {
@@ -155,27 +155,29 @@ describe('the unsupported course-material error', () => {
     return { onPdfError, onCourseMaterialsAdd };
   }
 
-  const docx = () =>
-    new File(['x'], 'lesson.docx', {
-      type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  const xlsx = () =>
+    new File(['x'], 'grades.xlsx', {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     });
 
   it('names the extractor and the formats it supports when a dropped file is rejected', async () => {
-    const { onPdfError, onCourseMaterialsAdd } = await dropOnto('unpdf', docx());
+    const { onPdfError, onCourseMaterialsAdd } = await dropOnto('unpdf', xlsx());
     expect(onCourseMaterialsAdd).not.toHaveBeenCalled();
     expect(onPdfError).toHaveBeenCalledWith(
-      "unpdf can't read this file type. Supported: PDF, TXT, MD, PPTX",
+      "unpdf can't read this file type. Supported: PDF, TXT, MD, PPTX, DOCX",
     );
   });
 
   it('localizes the error', async () => {
     i18nState.locale = 'zh-CN';
-    const { onPdfError } = await dropOnto('unpdf', docx());
-    expect(onPdfError).toHaveBeenCalledWith('unpdf 不支持该文件类型，当前支持：PDF、TXT、MD、PPTX');
+    const { onPdfError } = await dropOnto('unpdf', xlsx());
+    expect(onPdfError).toHaveBeenCalledWith(
+      'unpdf 不支持该文件类型，当前支持：PDF、TXT、MD、PPTX、DOCX',
+    );
   });
 
   it('accepts the same file once the extractor supports it', async () => {
-    const { onPdfError, onCourseMaterialsAdd } = await dropOnto('mineru-cloud', docx());
+    const { onPdfError, onCourseMaterialsAdd } = await dropOnto('mineru-cloud', xlsx());
     expect(onCourseMaterialsAdd).toHaveBeenCalledTimes(1);
     expect(onPdfError).toHaveBeenLastCalledWith(null);
   });

@@ -48,10 +48,7 @@ function material(name: string, type: string): CourseMaterialEntry {
   };
 }
 const files = [
-  material(
-    'lesson.docx',
-    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-  ),
+  material('grades.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),
   material('notes.txt', 'text/plain'),
   material('slides.pdf', 'application/pdf'),
   material('slides.pptx', DOCUMENT_MIME_TYPES.pptx),
@@ -85,10 +82,10 @@ it('removes only incompatible attachments after a provider switch with no toolba
   const page = await mount();
   expect(page.removed).not.toHaveBeenCalled();
   await act(async () => changeProvider('unpdf'));
-  expect(page.removed).toHaveBeenCalledExactlyOnceWith('lesson.docx');
+  expect(page.removed).toHaveBeenCalledExactlyOnceWith('grades.xlsx');
   expect(page.host.textContent).toBe('notes.txt,slides.pdf,slides.pptx');
   expect(page.onError).toHaveBeenCalledExactlyOnceWith(
-    "unpdf can't read this file type. Supported: PDF, TXT, MD, PPTX",
+    "unpdf can't read this file type. Supported: PDF, TXT, MD, PPTX, DOCX",
   );
   await page.render(false);
   expect(page.onError).toHaveBeenCalledTimes(1);
@@ -101,7 +98,7 @@ it('leaves the handed-off material set frozen until generation preparation finis
   expect(page.removed).not.toHaveBeenCalled();
   expect(page.onError).not.toHaveBeenCalled();
   await page.render(false);
-  expect(page.removed).toHaveBeenCalledExactlyOnceWith('lesson.docx');
+  expect(page.removed).toHaveBeenCalledExactlyOnceWith('grades.xlsx');
 });
 
 it('keeps plain text available alongside the current extractor', async () => {
@@ -109,7 +106,7 @@ it('keeps plain text available alongside the current extractor', async () => {
   const page = await mount();
   expect(page.host.textContent).toContain('notes.txt');
   expect(page.host.textContent).toContain('slides.pdf');
-  expect(page.host.textContent).not.toContain('lesson.docx');
+  expect(page.host.textContent).not.toContain('grades.xlsx');
 });
 
 it('does not remove attachments before the document-provider settings are known', async () => {
@@ -117,9 +114,9 @@ it('does not remove attachments before the document-provider settings are known'
   vi.spyOn(modelSettingsClient, 'load').mockResolvedValue({ phase: 'loading', view: null });
   const page = await mount();
   expect(page.removed).not.toHaveBeenCalled();
-  expect(page.host.textContent).toContain('lesson.docx');
+  expect(page.host.textContent).toContain('grades.xlsx');
   await act(async () => changeProvider('mineru-cloud'));
   expect(page.removed).not.toHaveBeenCalled();
   await act(async () => changeProvider('unpdf'));
-  expect(page.removed).toHaveBeenCalledExactlyOnceWith('lesson.docx');
+  expect(page.removed).toHaveBeenCalledExactlyOnceWith('grades.xlsx');
 });

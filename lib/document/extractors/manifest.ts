@@ -32,6 +32,7 @@ import {
   MINICPM_OCR_MIMES,
   PLAIN_TEXT_MIMES,
   LOCAL_PPTX_MIMES,
+  LOCAL_DOCX_MIMES,
   LOCAL_FFMPEG_MEDIA_MIMES,
 } from '../mime';
 import type { DocumentExtractorCapabilities, MediaExtractorCapabilities } from '../types';
@@ -92,6 +93,22 @@ const DOCUMENT_EXTRACTOR_MANIFEST: Record<string, DocumentExtractorManifestEntry
     displayName: 'Local PPTX',
     version: '1',
     supportedMimeTypes: LOCAL_PPTX_MIMES,
+    requiresServiceConfig: false,
+    capabilities: {
+      text: true,
+      images: false,
+      tables: false,
+      formulas: false,
+      layout: false,
+      ocr: false,
+      async: false,
+    },
+  },
+  'local-docx': {
+    id: 'local-docx',
+    displayName: 'Local DOCX',
+    version: '1',
+    supportedMimeTypes: LOCAL_DOCX_MIMES,
     requiresServiceConfig: false,
     capabilities: {
       text: true,

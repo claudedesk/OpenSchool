@@ -14,7 +14,7 @@ vi.mock('node:fs', async (importOriginal) => {
   return { ...actual, default: { ...actual, existsSync, readFileSync }, existsSync, readFileSync };
 });
 
-const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+const XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
 describe('YAML-only AliDocMind for classroom materials', () => {
   beforeEach(async () => {
@@ -34,7 +34,7 @@ describe('YAML-only AliDocMind for classroom materials', () => {
       await import('@/lib/server/material-extraction/extract');
 
     const extractable = await resolveExtractableMimeTypes({ mediaProviders: () => [] });
-    expect(extractable.has(DOCX)).toBe(true);
+    expect(extractable.has(XLSX)).toBe(true);
 
     const extract = vi.fn(async (input: DocumentExtractorInput) => ({
       metadata: { mimeType: input.mimeType, providerId: 'alidocmind' },
@@ -45,7 +45,7 @@ describe('YAML-only AliDocMind for classroom materials', () => {
       id: 'alidocmind',
       displayName: 'AliDocMind',
       version: '1',
-      supportedMimeTypes: [DOCX],
+      supportedMimeTypes: [XLSX],
       requiresServiceConfig: true,
       capabilities: {
         text: true,
@@ -60,11 +60,11 @@ describe('YAML-only AliDocMind for classroom materials', () => {
     } as unknown as DocumentExtractorProvider;
 
     const result = await runSourceExtraction(
-      await planSourceExtraction({ bytes: Buffer.from('docx'), mime: DOCX }, 'notes.docx', {
+      await planSourceExtraction({ bytes: Buffer.from('xlsx'), mime: XLSX }, 'notes.xlsx', {
         providers: () => [alidocmind],
         mediaProviders: () => [],
       }),
-      'notes.docx',
+      'notes.xlsx',
     );
 
     expect(result.text).toBe('Extracted text');

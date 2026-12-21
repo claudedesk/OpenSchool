@@ -380,14 +380,14 @@ export function documentExtractionFailure(
   const localNoText =
     !retryable &&
     firstFailure instanceof MaterialExtractionError &&
-    firstFailure.reasonCode === 'pptx_no_text';
+    (firstFailure.reasonCode === 'pptx_no_text' || firstFailure.reasonCode === 'no_text_extracted');
   return new MaterialExtractionError(
     `document extraction failed (${errors.join('; ')})`,
     retryable,
     failedPages
       ? { reasonCode: failedPages.reasonCode, reasonValues: failedPages.reasonValues }
       : localNoText
-        ? { reasonCode: 'pptx_no_text' }
+        ? { reasonCode: firstFailure.reasonCode }
         : noServiceConfigured
           ? { reasonCode: 'service_unavailable' }
           : undefined,
